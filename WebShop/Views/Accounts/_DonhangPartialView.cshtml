@@ -1,0 +1,39 @@
+﻿@model List<WebShop.Models.Order>
+
+<!-- Include Montserrat font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" />
+
+@if (Model != null && Model.Any())
+{
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr class="text-center">
+                    <th>Mã đơn hàng</th>
+                    <th>Ngày mua hàng</th>
+                    <th>Họ và tên</th>
+                    <th>Trạng thái</th>
+                    <th>Tổng tiền</th>
+                    <th>Chi tiết</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><a asp-controller="DonHang" asp-action="Details" asp-route-id="@item.OrderId"><span style="font-family: 'Montserrat', sans-serif;">@item.OrderId</span></a></td>
+                        <td><span style="font-family: 'Montserrat', sans-serif;">@item.OrderDate?.ToString("dd/MM/yyyy")</span></td>
+                        <td>@(item.Customer?.FullName ?? "")</td>
+                        <td>@(item.TransactStatus?.Status ?? "")</td>
+                        <td><span style="font-family: 'Montserrat', sans-serif;">@(item.TotalMoney.HasValue? item.TotalMoney.Value.ToString("#,##0") : "0")</span> VNĐ</td>
+                        <td><a asp-controller="DonHang" asp-action="Details" asp-route-id="@item.OrderId">Xem chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p>Chưa có đơn hàng</p>
+}

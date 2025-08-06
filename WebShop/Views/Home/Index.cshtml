@@ -1,0 +1,1397 @@
+﻿@using WebShop.ModelViews
+@using System.Web
+@model WebShop.ModelViews.HomeViewVM
+@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Home Page";
+    List<Product> allProduct = ViewBag.AllProducts ?? new List<Product>();
+    var productVariants = ViewBag.ProductVariants as Dictionary<int, object> ?? new Dictionary<int, object>();
+}
+
+<!-- Hero Section Begin -->
+<section class="hero" style="background-color: #FAF5F0;">
+    <div class="hero__slider owl-carousel">
+        <div class="hero__items set-bg" data-setbg="assets/img/hero/banner3.png">
+            <style>
+                .hero__text--left {
+                    font-family: 'Playfair Display', 'Arial', sans-serif;
+                    line-height: 1.4;
+                }
+
+                    .hero__text--left h6 {
+                        color: #008080;
+                        font-size: 1.2rem;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 2px;
+                        margin-bottom: 1rem;
+                    }
+
+                    .hero__text--left h2 {
+                        font-family: 'Playfair Display', serif;
+                        font-size: 3rem;
+                        font-weight: 700;
+                        color: #000000;
+                        margin-bottom: 1.2rem;
+                        line-height: 1.2;
+                    }
+
+                    .hero__text--left p {
+                        font-size: 1.1rem;
+                        font-weight: 400;
+                        color: #008080;
+                        opacity: 0.9;
+                        margin-bottom: 1.5rem;
+                    }
+
+                    .hero__text--left .text-teal {
+                        color: #008080;
+                    }
+
+                    .hero__text--left .primary-btn {
+                        font-family: 'Playfair Display', sans-serif;
+                        font-size: 1.1rem;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 1.5px;
+                        padding: 0.9rem 2rem;
+                        background: #008080;
+                        color: #ffffff;
+                        border: 1px solid #006666;
+                        border-radius: 8px;
+                        transition: all 0.3s ease;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        text-decoration: none;
+                    }
+
+                        .hero__text--left .primary-btn:hover {
+                            background: #006666;
+                            transform: scale(1.05) translateY(-3px);
+                            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+                        }
+
+                    .hero__text--left .arrow_right::before {
+                        content: "\f054";
+                        font-family: 'Font Awesome 5 Free';
+                        font-weight: 900;
+                        font-size: 0.9rem;
+                        line-height: 1;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                .hero__social a {
+                    font-family: 'Playfair Display', sans-serif;
+                    font-size: 1.2rem;
+                    margin-right: 0.8rem;
+                    color: #000000;
+                    opacity: 0.8;
+                    transition: opacity 0.3s ease;
+                }
+
+                    .hero__social a:hover {
+                        opacity: 1;
+                    }
+            </style>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-5 col-lg-7 col-md-8">
+                        <div class="hero__text hero__text--left">
+                            <h6>Summer Collection</h6>
+                            <h2>Bộ sưu tập mùa hè năm 2025</h2>
+                            <p class="text-teal">"EMASSON – Thời trang thiết yếu cao cấp, được thiết kế tinh tế với cam kết bền vững và chất lượng vượt trội."</p>
+                            <div class="hero__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-pinterest"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero__items set-bg" data-setbg="assets/img/hero/banner2.png">
+            <style>
+                .hero__text--right {
+                    font-family: 'Playfair Display', 'Arial', sans-serif;
+                    line-height: 1.4;
+                }
+
+                    .hero__text--right h6 {
+                        color: #ffffff;
+                        font-size: 1.2rem;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 2px;
+                        margin-bottom: 1rem;
+                    }
+
+                    .hero__text--right h2 {
+                        font-family: 'Playfair Display', serif;
+                        font-size: 3rem;
+                        font-weight: 700;
+                        color: #000000;
+                        margin-bottom: 1.2rem;
+                        line-height: 1.2;
+                    }
+
+                    .hero__text--right p {
+                        font-size: 1.1rem;
+                        font-weight: 400;
+                        color: #ffffff;
+                        opacity: 0.9;
+                        margin-bottom: 1.5rem;
+                    }
+
+                    .hero__text--right .text-white {
+                        color: #ffffff;
+                        opacity: 0.7;
+                    }
+
+                    .hero__text--right .primary-btn {
+                        font-family: 'Playfair Display', sans-serif;
+                        font-size: 1.1rem;
+                        font-weight: 600;
+                        text-transform: uppercase;
+                        letter-spacing: 1.5px;
+                        padding: 0.9rem 2rem;
+                        background: #000000;
+                        color: #ffffff;
+                        border: 1px solid #333333;
+                        border-radius: 8px;
+                        transition: all 0.3s ease;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 0.5rem;
+                        text-decoration: none;
+                    }
+
+                        .hero__text--right .primary-btn:hover {
+                            background: #1a1a1a;
+                            transform: scale(1.05) translateY(-3px);
+                            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+                        }
+
+                    .hero__text--right .arrow_right::before {
+                        content: "\f054";
+                        font-family: 'Font Awesome 5 Free';
+                        font-weight: 900;
+                        font-size: 0.9rem;
+                        line-height: 1;
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                .hero__social a {
+                    font-family: 'Playfair Display', sans-serif;
+                    font-size: 1.2rem;
+                    margin-right: 0.8rem;
+                    color: #000000;
+                    opacity: 0.8;
+                    transition: opacity 0.3s ease;
+                }
+
+                    .hero__social a:hover {
+                        opacity: 1;
+                    }
+            </style>
+            <div class="container">
+                <div class="row">
+                    <div class="col-xl-5 col-lg-7 col-md-8 offset-xl-7 offset-lg-5 offset-md-4">
+                        <div class="hero__text hero__text--right">
+                            <h6>Summer Collection</h6>
+                            <h2>Bộ sưu tập thu đông 2023</h2>
+                            <p class="text-white">Một nhãn hiệu chuyên nghiệp tạo ra những thứ thiết yếu sang trọng. Được chế tác một cách có đạo đức với cam kết vững chắc về chất lượng vượt trội.</p>
+                            <div class="hero__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-pinterest"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->
+<!-- Khám phá sản phẩm Begin -->
+<section class="banner spad" style="background-color: #FAF5F0; padding: 60px 0;">
+    <div class="container" style="max-width: 1200px;">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title" style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: #0A0A0A; text-align: center; margin-bottom: 30px; letter-spacing: 2px; position: relative;">
+                        Khám Phá Sản Phẩm
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <!-- Phụ kiện (First Item, Left Column) -->
+            <div class="col-lg-4 col-md-6 col-sm-12 mb-2" style="margin-top: 0; display: flex; flex-direction: column; height: 400px; box-sizing: border-box;" onmouseover="handleHover(this)" onmouseout="handleOut(this)">
+                <div class="banner__item" style="transition: all 0.4s ease; flex: 1; display: flex; flex-direction: column; justify-content: space-between; border-radius: 20px; overflow: hidden; border: 1px solid rgba(211, 199, 177, 0.3); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); background-color: #FAF5F0;">
+                    <div class="banner__item__pic" style="overflow: hidden; flex: 1; min-height: 320px;">
+                        <img style="width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: all 0.4s ease;" src="assets/img/banner/phukien.jpg" alt="Phụ kiện" onmouseover="handleImageHover(this)" onmouseout="handleImageOut(this)">
+                    </div>
+                    <div class="banner__item__text" style="text-align: left; padding-top: 10px; padding-bottom: 10px; height: 80px;">
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; text-shadow: 1px 1px 1px rgba(0,0,0,0.1); margin-bottom: 10px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Phụ kiện</h2>
+                        <a href="#" class="primary-btn" style="font-family: 'Playfair Display', sans-serif; transition: all 0.4s ease; display: inline-block; background: #1A2A44; color: #fff; padding: 10px 20px; border-radius: 12px; text-decoration: none; text-shadow: 0 0 2px #fff; border: 2px solid #1A2A44;" onmouseover="handleButtonHover(this)" onmouseout="handleButtonOut(this)">Khám phá</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Túi ví sang chảnh (Second Item, Middle Column) -->
+            <div class="col-lg-4 col-md-6 col-sm-12 mb-2" style="margin-top: 0; display: flex; flex-direction: column; height: 400px; box-sizing: border-box;" onmouseover="handleHover(this)" onmouseout="handleOut(this)">
+                <div class="banner__item" style="transition: all 0.4s ease; flex: 1; display: flex; flex-direction: column; justify-content: space-between; border-radius: 20px; overflow: hidden; border: 1px solid rgba(211, 199, 177, 0.3); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); background-color: #FAF5F0;">
+                    <div class="banner__item__pic" style="overflow: hidden; flex: 1; min-height: 320px;">
+                        <img style="width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: all 0.4s ease;" src="assets/img/banner/tuivi.png" alt="Túi & ví" onmouseover="handleImageHover(this)" onmouseout="handleImageOut(this)">
+                    </div>
+                    <div class="banner__item__text" style="text-align: left; padding-top: 10px; padding-bottom: 10px; height: 80px;">
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; text-shadow: 1px 1px 1px rgba(0,0,0,0.1); margin-bottom: 10px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Túi và ví</h2>
+                        <a href="#" class="primary-btn" style="font-family: 'Playfair Display', sans-serif; transition: all 0.4s ease; display: inline-block; background: #1A2A44; color: #fff; padding: 10px 20px; border-radius: 12px; text-decoration: none; text-shadow: 0 0 2px #fff; border: 2px solid #1A2A44;" onmouseover="handleButtonHover(this)" onmouseout="handleButtonOut(this)">Khám phá</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Bộ sưu tập quần áo 2023 (Third Item, Right Column) -->
+            <div class="col-lg-4 col-md-6 col-sm-12 mb-2" style="margin-top: 0; display: flex; flex-direction: column; height: 400px; box-sizing: border-box;" onmouseover="handleHover(this)" onmouseout="handleOut(this)">
+                <div class="banner__item" style="transition: all 0.4s ease; flex: 1; display: flex; flex-direction: column; justify-content: space-between; border-radius: 20px; overflow: hidden; border: 1px solid rgba(211, 199, 177, 0.3); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); background-color: #FAF5F0;">
+                    <div class="banner__item__pic" style="overflow: hidden; flex: 1; min-height: 320px;">
+                        <img style="width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; transition: all 0.4s ease;" src="assets/img/banner/suutap.png" alt="Bộ sưu tập thu đông" onmouseover="handleImageHover(this)" onmouseout="handleImageOut(this)">
+                    </div>
+                    <div class="banner__item__text" style="text-align: left; padding-top: 10px; padding-bottom: 10px; height: 80px;">
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 1.6rem; text-shadow: 1px 1px 1px rgba(0,0,0,0.1); margin-bottom: 10px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Bộ sưu tập thu đông</h2>
+                        <a href="#" class="primary-btn" style="font-family: 'Playfair Display', sans-serif; transition: all 0.4s ease; display: inline-block; background: #1A2A44; color: #fff; padding: 10px 20px; border-radius: 12px; text-decoration: none; text-shadow: 0 0 2px #fff; border: 2px solid #1A2A44;" onmouseover="handleButtonHover(this)" onmouseout="handleButtonOut(this)">Khám phá</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Khám phá sản phẩm End -->
+<!-- Featured Products Section -->
+<section class="featured-products" style="background: #FAF5F0; padding: 40px 0;">
+    <div class="container">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: #0A0A0A; text-align: center; margin-bottom: 50px; letter-spacing: 3px; position: relative;">
+            Sản Phẩm Nổi Bật
+            <span style="position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 80px; height: 1px; background: #A0A0A0;"></span>
+        </h2>
+        <div class="row" style="padding-left: 90px; padding-right: 90px;">
+            @{
+                var featuredPromotionProducts = ViewBag.PromotionProducts as IEnumerable<PromotionProductVM>;
+                // Tạo tập hợp ProductId và ánh xạ Discount, chọn Discount cao nhất cho mỗi ProductId
+                var promotionProductIds = featuredPromotionProducts?.Where(p => p.Promotion != null && p.Promotion.Discount > 0)
+                .Select(p => p.Product.ProductId)
+                .ToHashSet() ?? new HashSet<int>();
+                var discountMap = featuredPromotionProducts?.Where(p => p.Promotion != null && p.Promotion.Discount > 0)
+                .GroupBy(p => p.Product.ProductId)
+                .ToDictionary(
+                g => g.Key,
+                g => g.OrderByDescending(p => p.Promotion.Discount)
+                .ThenByDescending(p => p.Promotion.StartDate)
+                .First()
+                .Promotion.Discount
+                ) ?? new Dictionary<int, decimal>();
+                // Debug: In danh sách ProductId và Discount
+                <p style="display: none;">
+                    Debug Promotion Products: @(featuredPromotionProducts != null ? string.Join(", ", featuredPromotionProducts.Select(p => $"ProductId: {p.Product.ProductId}, Discount: {p.Promotion?.Discount ?? 0}")) : "No promotion products")
+                </p>
+            }
+            @if (Model.TopProducts != null && Model.TopProducts.Any())
+            {
+                @foreach (var product in Model.TopProducts.Take(12))
+                {
+                    string safeAlias = string.IsNullOrEmpty(product.Alias)
+                    ? (string.IsNullOrEmpty(product.ProductName)
+                    ? "san-pham"
+                    : product.ProductName.ToLower().Replace(" ", "-").Replace("/", "-"))
+                    : product.Alias.ToLower().Replace(" ", "-").Replace("/", "-");
+                    string url = $"/{safeAlias}-{product.ProductId}.html";
+                    // Tính giá cuối cùng giống Promotion Section
+                    decimal? finalPrice = promotionProductIds.Contains(product.ProductId) && discountMap.TryGetValue(product.ProductId, out var discount)
+                    ? product.Price * (1 - (discount / 100m))
+                    : product.Price;
+                    <p style="display: none;">Product: @product.ProductName, Alias: @safeAlias, Id: @product.ProductId, Discount: @(discountMap.TryGetValue(product.ProductId, out var debugDiscount) ? debugDiscount.ToString() : "None")</p>
+                    <div class="col-lg-4 col-md-6 mb-5">
+                        <div class="product-item" style="display: flex; flex-direction: column; height: 450px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); overflow: hidden; transition: transform 0.4s ease, box-shadow 0.4s ease;">
+                            <div class="product-img" style="flex: 0 0 300px; position: relative; overflow: hidden;">
+                                <a href="@url" class="product-link">
+                                    <img src="@Url.Content(product.Thumb ?? "/products/default.jpg")"
+                                         alt="@product.ProductName"
+                                         loading="lazy"
+                                         style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px 16px 0 0;"
+                                         onerror="this.src='/products/default.jpg'; this.onerror=null;">
+                                    @if (promotionProductIds.Contains(product.ProductId) && discountMap.TryGetValue(product.ProductId, out var discountValue))
+                                    {
+                                        <!-- Hiển thị discount-badge giống Promotion Section, chỉ khi discount > 0 -->
+                                        <div class="discount-badge" style="position: absolute; top: 10px; left: 10px; background: #FF4444; color: #FFFFFF; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">
+                                            -@discountValue%
+                                        </div>
+                                    }
+                                </a>
+                            </div>
+                            <div class="product-text" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; text-align: center;">
+                                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #0A0A0A; margin-bottom: 10px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">@product.ProductName</h3>
+                                <p style="font-family: 'Lora', serif; font-size: 0.9rem; color: #A0A0A0; margin-bottom: 10px; flex-grow: 1;">
+                                    @if (promotionProductIds.Contains(product.ProductId) && discountMap.TryGetValue(product.ProductId, out var discountDisplay))
+                                    {
+                                        <!-- Hiển thị giá giống Promotion Section -->
+                                        <span style="text-decoration: line-through;">@product.Price?.ToString("#,##0") VNĐ</span>
+                                        <span style="color: #FF4444; margin-left: 10px;">@finalPrice?.ToString("#,##0") VNĐ</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@product.Price?.ToString("#,##0") VNĐ</span>
+                                    }
+                                </p>
+                                @if (product.UnitsInStock > 0)
+                                {
+                                    <div class="button-group" style="display: flex; justify-content: center; gap: 5px; flex-wrap: nowrap;">
+                                        <button class="btn btn-custom-dark rounded-0 open-variant-modal" data-product-id="@product.ProductId" data-action="buy-now" style="background: #2F4156; color: #FFFFFF; padding: 8px 12px; font-size: 0.7rem; min-width: 120px; text-align: center; white-space: nowrap;">MUA NGAY</button>
+                                        <button class="btn btn-custom-dark rounded-0 open-variant-modal" data-product-id="@product.ProductId" data-action="add-to-cart" style="background: #567C8D; color: #FFFFFF; padding: 8px 12px; font-size: 0.7rem; min-width: 140px; text-align: center; white-space: nowrap;">THÊM GIỎ HÀNG</button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="button-group" style="display: flex; justify-content: center; gap: 5px; flex-wrap: nowrap;">
+                                        <button class="btn btn-secondary rounded-0" disabled style="padding: 8px 12px; font-size: 0.7rem; min-width: 120px; text-align: center; white-space: nowrap;">HẾT HÀNG</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p style="text-align: center; font-family: 'Lora', serif; color: #A0A0A0;">Hiện chưa có sản phẩm nổi bật.</p>
+            }
+        </div>
+    </div>
+</section>
+<!-- Featured Products Section End -->
+<!-- Promotion Section -->
+<section class="promotion-section" style="background: #F8F9FA; padding: 50px 0; position: relative;">
+    <div class="container">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: #0A0A0A; text-align: center; margin-bottom: 30px; letter-spacing: 2px;">
+            Chương Trình Khuyến Mãi
+        </h2>
+        <div class="promotion-wrapper" style="background: #C8D9E6; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);">
+            @{
+                var promotionProducts = ViewBag.PromotionProducts as IEnumerable<PromotionProductVM>;
+                DateTime currentDate = DateTime.Now;
+                DateTime? nearestEndDate = promotionProducts?.OrderBy(p => p.Promotion.EndDate).FirstOrDefault()?.Promotion.EndDate;
+            }
+            <div class="promotion-container" style="position: relative; overflow: hidden;">
+                <div class="promotion-carousel" style="display: flex; gap: 20px; transition: transform 0.5s ease;">
+                    @if (promotionProducts != null && promotionProducts.Any())
+                    {
+                        foreach (var item in promotionProducts)
+                        {
+                            string url = $"/{item.Product.Alias}-{item.Product.ProductId}.html";
+                            decimal? finalPrice = item.Product.Price * (1 - (item.Promotion.Discount / 100m));
+                            <div class="promotion-item" style="flex: 0 0 240px; background: #FFFFFF; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); overflow: hidden; transition: transform 0.3s ease; height: 360px; display: flex; flex-direction: column;">
+                                <div class="promotion-img" style="position: relative; height: 160px; overflow: hidden;">
+                                    <a href="@url">
+                                        <img src="@Url.Content(item.Product.Thumb ?? "/images/products/default.jpg")"
+                                             alt="@item.Product.ProductName"
+                                             style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px 8px 0 0;"
+                                             onerror="this.src='https://via.placeholder.com/240x160?text=Image+Not+Found';">
+                                    </a>
+                                    <div class="discount-badge" style="position: absolute; top: 10px; left: 10px; background: #FF4444; color: #FFFFFF; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">
+                                        -@item.Promotion.Discount%
+                                    </div>
+                                </div>
+                                <div class="promotion-text" style="padding: 12px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                                    <h3 style="font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #0A0A0A; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">@item.Product.ProductName</h3>
+                                    <p style="font-family: 'Playfair Display', sans-serif; font-size: 0.85rem; color: #A0A0A0; margin-bottom: 8px;">
+                                        <span style="text-decoration: line-through;">@item.Product.Price?.ToString("#,##0") VNĐ</span>
+                                        <span style="color: #FF4444; margin-left: 5px;">@finalPrice?.ToString("#,##0") VNĐ</span>
+                                    </p>
+                                    <h4 style="font-family: 'Playfair Display', serif; font-size: 0.9rem; color: #000000; margin-bottom: 8px; font-weight: bold;">@item.Promotion.PromotionName</h4>
+                                    <div class="item-countdown" style="font-family: 'Playfair Display', serif; font-size: 0.85rem; color: #FF4444; margin-bottom: 8px;">
+                                        <span>Kết thúc trong: </span><br />
+                                        @if (item.Promotion.EndDate > currentDate)
+                                        {
+                                            <span class="countdown" data-end-date="@item.Promotion.EndDate.ToString("yyyy-MM-ddTHH:mm:ssZ")">Đang tải...</span>
+                                        }
+                                        else
+                                        {
+                                            <span>Đã hết hạn</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p style="font-family: 'Playfair Display', serif; color: #A0A0A0; text-align: center; width: 100%;">Không có sản phẩm khuyến mãi nào.</p>
+                    }
+                </div>
+                <button class="carousel-prev" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: #C8D9E6; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 50%;"><</button>
+                <button class="carousel-next" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: #C8D9E6; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 50%;">></button>
+            </div>
+            @if (nearestEndDate.HasValue && nearestEndDate > currentDate)
+            {
+                <div class="main-countdown" style="text-align: center; margin: 20px 0; background: rgba(255, 255, 255, 0.3); padding: 12px; border-radius: 8px; color: #567C8D; font-size: 1rem; font-family: 'Playfair Display', serif;">
+                    <span>Khuyến mãi gần nhất kết thúc trong: </span>
+                    <span class="countdown" data-end-date="@nearestEndDate.Value.ToString("yyyy-MM-ddTHH:mm:ssZ")">Đang tải...</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<!-- Promotion Section End -->
+<!-- Latest Blog Section Begin -->
+<section class="latest spad" style="background-color: #FAF5F0; padding: 60px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title" style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 400; color: #0A0A0A; text-align: center; margin-bottom: 30px; letter-spacing: 2px;">
+                        Tin Tức Mới Nhất
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @if (Model.TinTucs != null && Model.TinTucs.Any())
+            {
+                @foreach (var item in Model.TinTucs)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+                        <div class="blog__item" style="background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                            <div class="blog__item__pic" style="position: relative; overflow: hidden; height: 200px;">
+                                <img src="@Url.Content(item.Thumb != null ? "~/images/news/" + item.Thumb : "~/assets/img/default.jpg")"
+                                     alt="@Html.Raw(HttpUtility.HtmlAttributeEncode(item.Title ?? "Không có tiêu đề"))"
+                                     style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease;"
+                                     class="blog__image" />
+                            </div>
+                            <div class="blog__item__text" style="padding: 20px; text-align: left;">
+                                <span style="font-family: 'Playfair Display', sans-serif; display: flex; align-items: center; font-size: 0.9rem; color: #567C8D; margin-bottom: 10px;">
+                                    <img src="~/assets/img/icon/calendar.png" alt="Calendar" style="width: 16px; height: 16px; margin-right: 8px;" /> 13 June 2023
+                                </span>
+                                <h5 style="font-family: 'Playfair Display', sans-serif; font-size: 1.25rem; font-weight: 600; color: #2F4156; margin-bottom: 15px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">@Html.Raw(HttpUtility.HtmlEncode(item.Title ?? "Không có tiêu đề"))</h5>
+                                <a href="#" class="read-more-btn" style="font-family: 'Playfair Display', sans-serif; display: inline-block; font-size: 1rem; font-weight: 500; color: #567C8D; text-decoration: none; transition: color 0.3s ease, transform 0.3s ease;">Đọc thêm <span style="font-family: 'Font Awesome 5 Free'; font-weight: 900; margin-left: 5px;">\f054</span></a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p style="text-align: center; font-family: 'Playfair Display', serif; color: #A0A0A0; width: 100%;">Hiện chưa có tin tức nào.</p>
+            }
+        </div>
+    </div>
+</section>
+<!-- Latest Blog Section End -->
+<!-- Combined Styles -->
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+    * {
+        font-family: 'Playfair Display', sans-serif;
+    }
+
+    .container {
+        max-width: 1440px;
+        padding-left: 20px;
+        padding-right: 20px;
+        margin: 0 auto;
+    }
+
+    .hero {
+        position: relative;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #FAF5F0;
+    }
+
+    .hero__items {
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        transition: filter 0.3s ease;
+    }
+
+        .hero__items:hover {
+            filter: brightness(1.2);
+        }
+
+    .hero__text {
+        position: relative;
+        z-index: 2;
+    }
+
+    .owl-nav {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        z-index: 3;
+    }
+
+        .owl-nav button {
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 0;
+            margin: 0 20px;
+        }
+
+            .owl-nav button span {
+                display: none;
+            }
+
+            .owl-nav button::before {
+                font-family: 'Font Awesome 5 Free';
+                font-weight: 900;
+                font-size: 2.5rem;
+                color: #d3c7b1;
+                opacity: 0.8;
+                text-shadow: 0 0 5px rgba(211, 199, 177, 0.5);
+            }
+
+            .owl-nav button.owl-prev::before {
+                content: "\f053";
+            }
+
+            .owl-nav button.owl-next::before {
+                content: "\f054";
+            }
+
+            .owl-nav button:hover::before {
+                opacity: 0.8;
+                text-shadow: 0 0 5px rgba(211, 199, 177, 0.5);
+            }
+
+    .featured-products .product-item {
+        display: flex;
+        flex-direction: column;
+        height: 450px;
+        background: #FAF5F0;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+        .featured-products .product-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+    .featured-products .product-img {
+        flex: 0 0 300px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .featured-products .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px 16px 0 0;
+            filter: brightness(0.95);
+            transition: transform 0.5s ease, filter 0.3s ease;
+        }
+
+    .featured-products .product-text {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px;
+        text-align: center;
+    }
+
+        .featured-products .product-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #0A0A0A;
+            margin-bottom: 10px;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .featured-products .product-text p {
+            font-family: 'Playfair Display', sans-serif;
+            font-size: 0.9rem;
+            color: #A0A0A0;
+            margin-bottom: 10px;
+            flex-grow: 1;
+        }
+
+        .featured-products .product-text .btn {
+            margin-top: auto;
+        }
+
+    /* Promotion Section */
+    .promotion-section {
+        background: #F8F9FA;
+    }
+
+    .promotion-container {
+        position: relative;
+        overflow: hidden;
+        padding: 20px 0;
+    }
+
+    .promotion-carousel {
+        display: flex;
+        gap: 20px;
+        width: max-content;
+        padding: 0 40px; /* Để tạo không gian cho nút prev/next */
+    }
+
+    .promotion-item {
+        flex: 0 0 240px;
+        background: #FFFFFF;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        height: 360px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .promotion-item:hover {
+            transform: translateY(-5px);
+        }
+
+    .promotion-img {
+        position: relative;
+        height: 160px;
+        overflow: hidden;
+    }
+
+        .promotion-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+
+    .discount-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #FF4444;
+        color: #FFFFFF;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .promotion-text {
+        padding: 12px;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+        .promotion-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: #0A0A0A;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .promotion-text p {
+            font-family: 'Playfair Display', sans-serif;
+            font-size: 0.85rem;
+            color: #A0A0A0;
+            margin-bottom: 8px;
+        }
+
+        .promotion-text h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.9rem;
+            color: #000000;
+            margin-bottom: 8px;
+            font-weight: bold;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+        }
+
+    .item-countdown {
+        font-family: 'Playfair Display', serif;
+        font-size: 0.85rem;
+        color: #FF4444;
+        margin-bottom: 8px;
+    }
+
+    .main-countdown {
+        text-align: center;
+        margin: 20px 0;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 12px;
+        border-radius: 8px;
+        color: #FFFFFF;
+        font-size: 1rem;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .carousel-prev, .carousel-next {
+        z-index: 10;
+        font-size: 1.2rem;
+        transition: background 0.3s ease;
+    }
+
+        .carousel-prev:hover, .carousel-next:hover {
+            background: rgba(0,0,0,0.7);
+        }
+</style>
+<!-- Combined Scripts -->
+<script>
+    // Thiết lập hình nền động cho Hero Slider
+    document.querySelectorAll('.hero__items').forEach(item => {
+        const bgImage = item.getAttribute('data-setbg');
+        if (bgImage) {
+            item.style.backgroundImage = `url(${bgImage})`;
+        }
+    });
+
+    // Hiệu ứng hover cho phần "Khám phá sản phẩm" và "Sản Phẩm Nổi Bật"
+    function handleHover(element) {
+        try {
+            element.style.transform = 'translateY(-8px)';
+            element.style.boxShadow = 'none';
+            element.style.border = 'none';
+        } catch (e) {
+            console.error('Lỗi trong handleHover:', e);
+        }
+    }
+
+    function handleOut(element) {
+        try {
+            element.style.transform = 'translateY(0)';
+            element.style.boxShadow = 'none';
+            element.style.border = null;
+        } catch (e) {
+            console.error('Lỗi trong handleOut:', e);
+        }
+    }
+
+    function handleImageHover(element) {
+        try {
+            element.style.transform = 'scale(1.05) rotate(1deg)';
+            element.style.boxShadow = '0 10px 20px rgba(47,65,86,0.5), 0 0 20px rgba(28,37,41,0.4)';
+        } catch (e) {
+            console.error('Lỗi trong handleImageHover:', e);
+        }
+    }
+
+    function handleImageOut(element) {
+        try {
+            element.style.transform = 'scale(1) rotate(0deg)';
+            element.style.boxShadow = 'none';
+        } catch (e) {
+            console.error('Lỗi trong handleImageOut:', e);
+        }
+    }
+
+    function handleButtonHover(element) {
+        try {
+            element.style.background = 'linear-gradient(45deg, #2F4056, #1C2526)';
+            element.style.transform = 'scale(1.05) rotate(2deg) translateY(-2px)';
+            element.style.boxShadow = '0 8px 16px rgba(47,65,86,0.6), 0 0 16px rgba(28,37,41,0.7)';
+            element.style.textShadow = '0 0 6px #fff, 0 0 5px #ffffff, 0 0 15px #1c2526';
+        } catch (e) {
+            console.error('Lỗi trong handleButtonHover:', e);
+        }
+    }
+
+    function handleButtonOut(element) {
+        try {
+            element.style.background = '#000';
+            element.style.transform = 'scale(1) rotate(0deg) translateY(0)';
+            element.style.boxShadow = 'none';
+            element.style.textShadow = '0 0 2px #fff';
+        } catch (e) {
+            console.error('Lỗi trong handleButtonOut:', e);
+        }
+    }
+
+    // Hiệu ứng cho Latest Blog Section và Featured Products Section
+    document.addEventListener('DOMContentLoaded', function () {
+        try {
+            const blogImages = document.querySelectorAll('.blog__image');
+            blogImages.forEach(img => {
+                img.addEventListener('mouseover', function () {
+                    try {
+                        this.style.transform = 'scale(1.05)';
+                        this.style.filter = 'brightness(1)';
+                    } catch (e) {
+                        console.error('Lỗi trong blog image mouseover:', e);
+                    }
+                });
+                img.addEventListener('mouseout', function () {
+                    try {
+                        this.style.transform = 'scale(1)';
+                        this.style.filter = 'brightness(0.95)';
+                    } catch (e) {
+                        console.error('Lỗi trong blog image mouseout:', e);
+                    }
+                });
+            });
+
+            const productItems = document.querySelectorAll('.product-item');
+            productItems.forEach(item => {
+                item.addEventListener('mouseover', function () {
+                    try {
+                        this.style.transform = 'translateY(-10px)';
+                    } catch (e) {
+                        console.error('Lỗi trong product item mouseover:', e);
+                    }
+                });
+                item.addEventListener('mouseout', function () {
+                    try {
+                        this.style.transform = 'translateY(0)';
+                    } catch (e) {
+                        console.error('Lỗi trong product item mouseout:', e);
+                    }
+                });
+            });
+
+            const readMoreButtons = document.querySelectorAll('.read-more-btn');
+            readMoreButtons.forEach(btn => {
+                btn.addEventListener('mouseover', function () {
+                    try {
+                        this.style.color = '#006666';
+                        this.style.transform = 'translateX(5px)';
+                    } catch (e) {
+                        console.error('Lỗi trong read-more mouseover:', e);
+                    }
+                });
+                btn.addEventListener('mouseout', function () {
+                    try {
+                        this.style.color = '#008080';
+                        this.style.transform = 'translateX(0)';
+                    } catch (e) {
+                        console.error('Lỗi trong read-more mouseout:', e);
+                    }
+                });
+            });
+        } catch (e) {
+            console.error('Lỗi trong DOMContentLoaded:', e);
+        }
+    });
+
+    // Hàm Countdown Timer cho Promotion Section
+    function startPromotionCountdown() {
+        console.log("Bắt đầu countdown...");
+        const countdownElements = document.querySelectorAll('.countdown');
+        if (!countdownElements.length) {
+            console.log('Không tìm thấy phần tử countdown.');
+            return;
+        }
+
+        countdownElements.forEach(element => {
+            const endDateStr = element.getAttribute('data-end-date');
+            console.log('Data-end-date:', endDateStr);
+            if (!endDateStr) {
+                element.innerHTML = 'Ngày giờ không hợp lệ';
+                return;
+            }
+
+            let endDate = new Date(endDateStr);
+            if (isNaN(endDate.getTime())) {
+                element.innerHTML = 'Lỗi định dạng ngày';
+                return;
+            }
+            const offsetVietnam = 7 * 60 * 60 * 1000; // +07:00
+            endDate = new Date(endDate.getTime() + offsetVietnam);
+            console.log('End date (Việt Nam):', endDate);
+
+            function updateCountdown() {
+                const now = new Date();
+                const nowVietnam = new Date(now.getTime() + offsetVietnam);
+                const distance = endDate - nowVietnam;
+
+                if (distance < 0) {
+                    element.innerHTML = 'Đã hết hạn';
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                element.innerHTML = `${days} ngày ${hours} giờ ${minutes} phút ${seconds} giây`;
+            }
+
+            updateCountdown(); // Cập nhật ngay lập tức
+            setInterval(updateCountdown, 1000); // Cập nhật mỗi giây
+        });
+    }
+
+    // Carousel Auto Scroll and Manual Navigation cho Promotion Section
+    function initializePromotionCarousel() {
+        if (typeof jQuery === 'undefined') {
+            console.error('jQuery is not loaded. Cannot initialize promotion carousel.');
+            return;
+        }
+        const carousel = $('.promotion-carousel');
+        const itemWidth = $('.promotion-item').outerWidth(true);
+        let currentPosition = 0;
+        const visibleItems = Math.floor($('.promotion-container').width() / itemWidth);
+        const totalItems = $('.promotion-item').length;
+        const maxScroll = -(totalItems - visibleItems) * itemWidth;
+
+        function autoScroll() {
+            currentPosition -= itemWidth;
+            if (currentPosition < maxScroll) currentPosition = 0;
+            carousel.css('transform', `translateX(${currentPosition}px)`);
+        }
+
+        let autoScrollInterval = setInterval(autoScroll, 3000);
+
+        $('.promotion-container').hover(
+            function () {
+                clearInterval(autoScrollInterval);
+            },
+            function () {
+                autoScrollInterval = setInterval(autoScroll, 3000);
+            }
+        );
+
+        $('.carousel-prev').on('click', function () {
+            currentPosition += itemWidth;
+            if (currentPosition > 0) currentPosition = 0;
+            carousel.css('transform', `translateX(${currentPosition}px)`);
+        });
+
+        $('.carousel-next').on('click', function () {
+            currentPosition -= itemWidth;
+            if (currentPosition < maxScroll) currentPosition = maxScroll;
+            carousel.css('transform', `translateX(${currentPosition}px)`);
+        });
+    }
+
+    // Gọi các hàm khởi tạo cho Promotion Section
+    startPromotionCountdown();
+
+    // jQuery-dependent code
+    function initializeJQueryDependentCode($) {
+        try {
+            console.log('jQuery loaded, version:', $.fn.jquery);
+            if (typeof bootstrap === 'undefined') {
+                console.error('Bootstrap JS not loaded.');
+                showToast('Bootstrap JS not loaded. Popups may not work.', 'error');
+            } else {
+                console.log('Bootstrap JS loaded.');
+            }
+            if (typeof $.fn.owlCarousel === 'function') {
+                $(".hero__slider").owlCarousel({
+                    items: 1,
+                    loop: true,
+                    nav: true,
+                    dots: false,
+                    autoplay: true,
+                    autoplayTimeout: 5000,
+                    autoplayHoverPause: true,
+                    animateOut: 'fadeOut',
+                    animateIn: 'fadeIn',
+                    smartSpeed: 800
+                });
+            } else {
+                console.error('Owl Carousel not loaded. Skipping slider initialization.');
+            }
+
+            $(".product-text h3").each(function () {
+                const $this = $(this);
+                const text = $this.text().trim();
+                if (text.length > 35) {
+                    $this.text(text.substr(0, 35) + '...');
+                }
+            });
+
+            function removeBuyNowButton() {
+                $('.owl-item.active .hero__text .primary-btn').remove();
+            }
+            removeBuyNowButton();
+            $('.hero__slider').on('changed.owl.carousel', function () {
+                setTimeout(removeBuyNowButton, 0);
+            });
+
+            // Script xử lý giỏ hàng
+            let currentCartToken = localStorage.getItem('currentCartToken') || null;
+
+            function showToast(message, type = 'success') {
+                if (typeof toastr === 'undefined') {
+                    console.error('toastr not loaded. Using alert as fallback.');
+                    alert(message);
+                    return;
+                }
+                toastr.options = {
+                    "closeButton": true,
+                    "progressBar": true,
+                    "positionClass": "toast-top-right",
+                    "timeOut": "3000",
+                    "background-color": type === 'error' ? '#FF0000' : '#28a745' // Đổi màu lỗi thành đỏ
+                };
+                if (type === 'success') {
+                    toastr.success(message);
+                } else {
+                    toastr.error(message);
+                }
+            }
+
+            function saveCartToLocalStorage(cartToken, cartItems) {
+                try {
+                    if (!cartToken) {
+                        cartToken = 'cart_' + new Date().getTime();
+                    }
+                    const cartData = {
+                        cartToken: cartToken,
+                        items: cartItems.map(item => ({
+                            ProductDetailId: item.ProductDetailId,
+                            Amount: item.Amount
+                        })),
+                        timestamp: new Date().toISOString()
+                    };
+                    localStorage.setItem('cart_' + cartToken, JSON.stringify(cartData));
+                    localStorage.setItem('currentCartToken', cartToken);
+                    console.log('Đã lưu giỏ hàng vào localStorage:', cartData);
+                    return cartToken;
+                } catch (e) {
+                    console.error('Lỗi khi lưu giỏ hàng vào localStorage:', e);
+                    showToast('Lỗi khi lưu giỏ hàng.', 'error');
+                    return null;
+                }
+            }
+
+            function syncLocalCart() {
+                if (!currentCartToken) {
+                    console.log('Không tìm thấy cartToken, tạo mới.');
+                    currentCartToken = 'cart_' + new Date().getTime();
+                }
+
+                const localCart = loadCartFromLocalStorage(currentCartToken);
+                if (!localCart || !localCart.items) {
+                    console.log('Không có giỏ hàng trong localStorage, đồng bộ từ server.');
+                    return;
+                }
+
+                $.ajax({
+                    url: '/api/cart/sync-local',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        CartToken: localCart.cartToken,
+                        CustomerId: parseInt($('body').data('customer-id') || '0'),
+                        Items: localCart.items
+                    }),
+                    success: function (response) {
+                        if (response.success) {
+                            showToast(response.message || 'Đồng bộ giỏ hàng thành công!');
+                            currentCartToken = response.cartToken || currentCartToken;
+                            saveCartToLocalStorage(currentCartToken, response.items || localCart.items);
+                            updateCartCount();
+                        } else {
+                            showToast(response.message || 'Đồng bộ giỏ hàng thất bại!', 'error');
+                        }
+                    },
+                    error: function () {
+                        showToast('Lỗi khi đồng bộ giỏ hàng!', 'error');
+                    }
+                });
+            }
+
+            function loadCartFromLocalStorage(cartToken) {
+                try {
+                    const cartData = localStorage.getItem('cart_' + cartToken);
+                    if (cartData) {
+                        return JSON.parse(cartData);
+                    }
+                    return null;
+                } catch (e) {
+                    console.error('Lỗi khi tải giỏ hàng từ localStorage:', e);
+                    return null;
+                }
+            }
+
+            function updateCartCount() {
+                $.ajax({
+                    url: '/api/cart/count',
+                    type: 'GET',
+                    success: function (response) {
+                        if (response.success) {
+                            $('.cart-count').text(response.count || '0');
+                        }
+                    },
+                    error: function () {
+                        console.error('Lỗi khi lấy số lượng giỏ hàng.');
+                    }
+                });
+            }
+
+            function checkLoginAndSyncCart() {
+                $.ajax({
+                    url: '/api/account/check-login',
+                    type: 'GET',
+                    success: function (response) {
+                        if (response.success && response.isLoggedIn) {
+                            var customerId = parseInt($('body').data('customer-id') || '0');
+                            if (customerId > 0) {
+                                syncLocalCart();
+                                $.ajax({
+                                    url: '/api/cart/sync',
+                                    type: 'POST',
+                                    contentType: 'application/json',
+                                    data: JSON.stringify({ customerId: customerId }),
+                                    success: function (syncResponse) {
+                                        if (syncResponse.success) {
+                                            currentCartToken = saveCartToLocalStorage(syncResponse.cartToken || currentCartToken, syncResponse.items || []);
+                                            console.log('Đồng bộ giỏ hàng thành công:', syncResponse);
+                                            updateCartCount();
+                                            showToast(syncResponse.message || 'Đồng bộ giỏ hàng thành công!');
+                                        } else {
+                                            showToast(syncResponse.message || 'Đồng bộ giỏ hàng thất bại!', 'error');
+                                        }
+                                    },
+                                    error: function () {
+                                        showToast('Lỗi khi đồng bộ giỏ hàng!', 'error');
+                                    }
+                                });
+                            }
+                        } else {
+                            syncLocalCart();
+                        }
+                    },
+                    error: function () {
+                        console.error('Lỗi khi kiểm tra trạng thái đăng nhập.');
+                        syncLocalCart();
+                    }
+                });
+            }
+
+            // Gọi hàm đồng bộ giỏ hàng khi trang tải
+            checkLoginAndSyncCart();
+
+            // Handle Variant Popup for Featured Products
+            $('.open-variant-modal').on('click', function (e) {
+                e.preventDefault(); // Prevent default navigation
+                var productId = $(this).data('product-id');
+                var action = $(this).data('action');
+                console.log('Opening variant popup for ProductId:', productId, 'Action:', action);
+
+                $.ajax({
+                    url: '/Home/GetVariantPopup',
+                    type: 'GET',
+                    data: { productId: productId },
+                    success: function (response) {
+                        if (typeof response === 'object' && response.success === false) {
+                            showToast(response.message || 'Lỗi khi tải biến thể sản phẩm.', 'error');
+                            return;
+                        }
+                        if ($('#variantModal').length === 0) {
+                            $('body').append(response);
+                        } else {
+                            $('#variantModal').replaceWith(response);
+                        }
+                        $('#actionType').val(action);
+                        $('#variantModal').modal('show');
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('AJAX error:', status, error, xhr.responseText);
+                        showToast('Lỗi khi tải biến thể sản phẩm. Vui lòng thử lại sau.', 'error');
+                    }
+                });
+            });
+
+            // Dynamic Countdown Timer
+            function startCountdown() {
+                var targetDate = new Date();
+                targetDate.setDate(targetDate.getDate() + 7); // Set target to 7 days from now
+
+                function updateTimer() {
+                    var now = new Date();
+                    var distance = targetDate - now;
+
+                    if (distance < 0) {
+                        $('#countdown').html('<span>Hết thời gian khuyến mãi!</span>');
+                        return;
+                    }
+
+                    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    $('#days').text(days);
+                    $('#hours').text(hours);
+                    $('#minutes').text(minutes);
+                    $('#seconds').text(seconds);
+                }
+
+                updateTimer();
+                setInterval(updateTimer, 1000);
+            }
+
+            startCountdown();
+            initializePromotionCarousel();
+        } catch (e) {
+            console.error('Lỗi trong jQuery ready:', e);
+            showToast('Lỗi khi khởi tạo trang: ' + e.message, 'error');
+        }
+    }
+
+    // Ensure jQuery is loaded before running dependent code
+    function waitForJQuery(maxAttempts, interval, callback) {
+        let attempts = 0;
+        const checkJQuery = setInterval(() => {
+            if (typeof jQuery !== 'undefined') {
+                clearInterval(checkJQuery);
+                console.log('jQuery loaded successfully via polling, version:', jQuery.fn.jquery);
+                callback(jQuery);
+            } else if (attempts >= maxAttempts) {
+                clearInterval(checkJQuery);
+                console.error('All attempts to load jQuery failed.');
+                if (typeof toastr !== 'undefined') {
+                    toastr.error('Không thể tải jQuery. Một số tính năng có thể không hoạt động.');
+                } else {
+                    alert('Không thể tải jQuery. Một số tính năng có thể không hoạt động.');
+                }
+            }
+            attempts++;
+            console.log(`Attempt ${attempts} to check for jQuery...`);
+        }, interval);
+    }
+
+    if (typeof jQuery === 'undefined') {
+        console.warn('jQuery is not loaded initially. Waiting for load or fallback.');
+        // Load fallback jQuery if CDN fails
+        var script = document.createElement('script');
+        script.src = '/js/jquery-3.7.1.min.js'; // Updated path to match common ASP.NET Core structure
+        script.async = false; // Ensure synchronous loading for fallback
+        script.onload = function() {
+            if (typeof jQuery !== 'undefined') {
+                console.log('Local fallback jQuery loaded successfully.');
+                initializeJQueryDependentCode(jQuery);
+            } else {
+                console.warn('Local jQuery fallback failed. Attempting secondary CDN.');
+                var secondaryScript = document.createElement('script');
+                secondaryScript.src = 'https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js';
+                secondaryScript.async = false;
+                secondaryScript.onload = function() {
+                    if (typeof jQuery !== 'undefined') {
+                        console.log('Secondary CDN jQuery loaded successfully.');
+                        initializeJQueryDependentCode(jQuery);
+                    } else {
+                        console.error('Secondary CDN jQuery failed to load.');
+                        // Start polling as a last resort
+                        waitForJQuery(10, 500, initializeJQueryDependentCode);
+                    }
+                };
+                secondaryScript.onerror = function() {
+                    console.error('Failed to load secondary CDN jQuery.');
+                    // Start polling as a last resort
+                    waitForJQuery(10, 500, initializeJQueryDependentCode);
+                };
+                document.head.appendChild(secondaryScript);
+            }
+        };
+        script.onerror = function() {
+            console.warn('Failed to load local fallback jQuery from /js/jquery-3.7.1.min.js. Attempting secondary CDN.');
+            var secondaryScript = document.createElement('script');
+            secondaryScript.src = 'https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js';
+            secondaryScript.async = false;
+            secondaryScript.onload = function() {
+                if (typeof jQuery !== 'undefined') {
+                    console.log('Secondary CDN jQuery loaded successfully.');
+                    initializeJQueryDependentCode(jQuery);
+                } else {
+                    console.error('Secondary CDN jQuery failed to load.');
+                    waitForJQuery(10, 500, initializeJQueryDependentCode);
+                }
+            };
+            secondaryScript.onerror = function() {
+                console.error('Failed to load secondary CDN jQuery.');
+                waitForJQuery(10, 500, initializeJQueryDependentCode);
+            };
+            document.head.appendChild(secondaryScript);
+        };
+        document.head.appendChild(script);
+    } else {
+        // jQuery is already loaded, initialize dependent code
+        console.log('jQuery already loaded, version:', jQuery.fn.jquery);
+        initializeJQueryDependentCode(jQuery);
+    }
+</script>
+<!-- Include jQuery, Owl Carousel, Bootstrap, và toastr -->
+@section Styles {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+}
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script>
+        // Check if jQuery loaded, if not, load fallbacks synchronously
+        if (typeof jQuery === 'undefined') {
+            console.warn('jQuery CDN failed to load. Attempting local fallback.');
+            document.write('<script src="/js/jquery-3.7.1.min.js"><\/script>');
+            if (typeof jQuery === 'undefined') {
+                console.warn('Local jQuery fallback failed. Attempting secondary CDN fallback.');
+                document.write('<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');
+                if (typeof jQuery === 'undefined') {
+                    console.warn('Secondary CDN fallback failed. Starting polling mechanism.');
+                    // Polling will be handled by inline script
+                }
+            }
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous"></script>
+    <script>
+        if (typeof jQuery.fn.owlCarousel !== 'function') {
+            console.warn('Owl Carousel CDN failed to load. Attempting local fallback.');
+            document.write('<script src="/assets/js/owl.carousel.min.js"><\/script>');
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script>
+        if (typeof bootstrap === 'undefined') {
+            console.warn('Bootstrap JS CDN failed to load. Attempting local fallback.');
+            document.write('<script src="/js/bootstrap.bundle.min.js"><\/script>');
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script>
+        if (typeof toastr === 'undefined') {
+            console.warn('toastr CDN failed to load. Attempting local fallback.');
+            document.write('<script src="/js/toastr.min.js"><\/script>');
+        }
+    </script>
+}

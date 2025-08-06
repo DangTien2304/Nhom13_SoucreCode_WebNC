@@ -1,0 +1,75 @@
+﻿@model WebShop.Areas.Admin.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "~/Areas/Admin/Views/Shared/null.cshtml";
+}
+@{
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Mazer Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/assets/css/style.css">
+    <style>
+        .btn-primary {
+            background-color: #567C8D; /* Màu teal */
+            border-color: #567C8D; /* Đảm bảo viền cũng là màu teal */
+        }
+
+            .btn-primary:hover {
+                background-color: #465F6D; /* Màu teal đậm hơn khi hover */
+                border-color: #465F6D;
+            }
+    </style>
+</head>
+
+<body>
+    <div id="auth" style="background-color: #F5EFEB">
+        <div class="row h-100">
+            <div class="col-lg-5 col-12" style="margin-left:31%">
+                <div id="auth-left">
+                    <div class="auth-logo" style="text-align:center">
+                        <a href="index.html"><img src="~/assets/images/logo/logoadmin.png" alt="Logo" style="height:100px; margin-top:20%"></a>
+                    </div>
+                    <br />
+
+                    <div class="card">
+                        <div class="card-body mt-3">
+                            <form asp-area="Admin" asp-controller="AdminLogin" asp-action="AdminLogin" method="post" id="actionform">
+                                <div class="form-group mb-4">
+                                    <input type="text" class="form-control" asp-for="Email" placeholder="Email">
+                                </div>
+                                <div class="form-group mb-4">
+                                    <input type="password" asp-for="Password" class="form-control" placeholder="Password">
+                                </div>
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input me-2" type="checkbox" value="" id="flexCheckDefault">
+                                    <label class="form-check-label" for="flexCheckDefault">Nhớ mật khẩu</label>
+                                </div>
+                                <button class="btn btn-primary btn-block btn-lg mt-5" type="submit">Đăng nhập</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5 text-lg fs-4">
+                        @if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="alert alert-danger">@errorMessage</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

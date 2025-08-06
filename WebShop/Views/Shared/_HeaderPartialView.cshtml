@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<!-- Header Section Begin -->
+<header class="header">
+    <div class="header__top" style="display: flex; align-items: center; min-height: 50px;">
+        <div class="container">
+            <div class="row" style="align-items: center;">
+                <div class="col-lg-6 col-md-7">
+                    <div class="header__top__left" style="display: flex; align-items: center; height: 100%;">
+                        <p style="margin: 0;">EMASSON – Freeship toàn quốc, đổi trả 30 ngày không lo nghĩ.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-5">
+                    <div class="header__top__right">
+                        <div class="header__top__links">
+                            <button onclick="window.location.href='@Url.Action("CheckInView", "Home")'" id="checkin-btn" style="color: #FFFFFF; font-size: 0.9rem; font-weight: 700; text-decoration: none; margin-left: 8px; transition: color 0.3s ease; position: relative; border: 2px solid #FFFFFF; border-radius: 0.5rem; background: transparent; padding: 5px 10px;">
+                                <i class="fas fa-calendar-check"></i> Điểm danh
+                            </button>
+                            <button onclick="window.location.href='@Url.Action("Login", "Accounts")'" style="color: #FFFFFF; font-size: 0.9rem; font-weight: 700; text-decoration: none; margin-left: 8px; transition: color 0.3s ease; position: relative; border: 2px solid #FFFFFF; border-radius: 0.5rem; background: transparent; padding: 5px 10px;">Đăng nhập</button>
+                            <button onclick="window.location.href='/dang-ky.html'" style="color: #FFFFFF; font-size: 0.9rem; font-weight: 700; text-decoration: none; margin-left: 8px; transition: color 0.3s ease; position: relative; border: 2px solid #FFFFFF; border-radius: 0.5rem; background: transparent; padding: 5px 10px;">Đăng ký</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-3 col-md-3">
+                <div class="header__logo">
+                    <a href="./index.html"><img src="~/assets/images/logo/logoadmin.png" alt="Logo" style="border-radius: 0.5rem; max-height: 80px;" /></a>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6">
+                <nav class="header__menu">
+                    <ul style="padding: 10px; display: flex; justify-content: center; list-style: none; margin: 0; white-space: nowrap;">
+                        <li style="position: relative; display: flex; align-items: center;"><a asp-controller="Home" asp-action="Index" style="margin: 0 10px; text-decoration: none; font-weight: 700; min-height: 40px; line-height: 40px; display: flex; align-items: center; flex-shrink: 0;">Trang chủ</a></li>
+                        <li><a href="shop.html" style="margin: 0 10px; text-decoration: none; font-weight: 700; min-height: 40px; line-height: 40px; display: flex; align-items: center; flex-shrink: 0;">Cửa hàng</a></li>
+                        <li style="position: relative; display: flex; align-items: center;"><a asp-controller="Blog" asp-action="Index" style="margin: 0 10px; text-decoration: none; font-weight: 700; min-height: 40px; line-height: 40px; display: flex; align-items: center; flex-shrink: 0;">Tin tức</a></li>
+                        <li style="position: relative; display: flex; align-items: center;"><a asp-controller="Page" asp-action="Index" style="margin: 0 10px; text-decoration: none; font-weight: 700; min-height: 40px; line-height: 40px; display: flex; align-items: center; flex-shrink: 0;">Đối tác</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="col-lg-3 col-md-3">
+                <div class="header__nav__option">
+                    <a href="cart.html"><i class="fa fa-shopping-cart"></i> <span>@await Component.InvokeAsync("NumberCart")</span></a>
+                    <div class="price"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<!-- Header Section End -->
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+<!-- Include Playfair Display font -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" />
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+    }
+
+    body {
+        background-color: #F5EFEB; /* Solid Beige background */
+        display: flex;
+        flex-direction: column;
+        padding-top: 0;
+    }
+
+    .main-content {
+        flex: 1 0 auto;
+    }
+
+    footer {
+        flex-shrink: 0;
+    }
+
+    .header {
+        position: relative;
+        background-color: #567C8D; /* Teal background */
+        border-bottom: 2px solid #C8D9E6; /* Sky Blue border */
+        z-index: 1000;
+        font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+    }
+
+    .header__top {
+        background-color: #567C8D; /* Teal background */
+        border-bottom: 2px solid #C8D9E6; /* Sky Blue border */
+        display: flex;
+        align-items: center;
+        min-height: 50px;
+    }
+
+    .header__top__left {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+        .header__top__left p {
+            font-size: 1.1rem;
+            color: #FFFFFF; /* White text for contrast */
+            margin: 0;
+            font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+        }
+
+    .header__menu ul {
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        margin: 0;
+        background-color: #567C8D; /* Teal background */
+        white-space: nowrap; /* Ngăn xuống dòng */
+    }
+
+        .header__menu ul li {
+            margin: 0 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0; /* Ngăn co lại quá mức */
+        }
+
+            .header__menu ul li a {
+                color: #FFFFFF; /* White text */
+                text-decoration: none;
+                font-weight: 700;
+                transition: all 0.3s;
+                min-height: 40px; /* Minimum height for consistency */
+                line-height: 40px; /* Center text vertically */
+                display: flex;
+                align-items: center;
+                padding: 0 10px; /* Add padding for better spacing */
+                flex-shrink: 0; /* Ngăn co lại */
+                font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+            }
+
+                .header__menu ul li a:hover {
+                    color: #2F4156; /* Navy on hover */
+                }
+
+    .header__menu .dropdown {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #567C8D; /* Teal background */
+        border: 2px solid #C8D9E6; /* Sky Blue border */
+        border-radius: 0.5rem;
+        padding: 10px;
+        min-width: 150px;
+    }
+
+    .header__menu ul li:hover .dropdown {
+        display: block;
+    }
+
+    .header__menu .dropdown li a {
+        color: #FFFFFF; /* White text */
+        min-height: 40px; /* Minimum height for consistency */
+        line-height: 40px; /* Center text vertically */
+        display: flex;
+        align-items: center;
+        padding: 0 10px; /* Add padding */
+        font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+    }
+
+        .header__menu .dropdown li a:hover {
+            color: #2F4156; /* Navy on hover */
+        }
+
+    .header__nav__option a i {
+        color: #2F4156; /* Navy blue icon */
+        font-size: 20px;
+        border: 2px solid #C8D9E6; /* Sky Blue border */
+        border-radius: 0.5rem;
+        padding: 5px;
+        vertical-align: middle;
+    }
+
+    .header__nav__option a span {
+        color: #FFFFFF; /* White for cart number */
+        font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+    }
+
+    .header__nav__option .price {
+        color: #FFFFFF; /* White text */
+        font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+    }
+
+    .btn-link {
+        display: inline-block;
+        padding: 8px 15px;
+        border: 2px solid #C8D9E6; /* Sky Blue border */
+        border-radius: 0.5rem;
+        background-color: transparent;
+        color: #FFFFFF !important; /* White text */
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+    }
+
+        .btn-link:hover {
+            background-color: #2F4156; /* Navy on hover */
+            color: #FFFFFF !important; /* White text on hover */
+            border-color: #2F4156; /* Navy border on hover */
+        }
+
+    .header__top__hover ul {
+        background-color: #567C8D; /* Teal background */
+        border: 2px solid #C8D9E6; /* Sky Blue border */
+        color: #FFFFFF; /* White text */
+    }
+
+        .header__top__hover ul li {
+            color: #FFFFFF; /* White text */
+            font-family: 'Playfair Display', serif; /* Updated to Playfair Display */
+        }
+
+    .header__top__links button:hover {
+        background-color: #2F4156; /* Navy on hover */
+        border-color: #2F4156; /* Navy border on hover */
+    }
+</style>

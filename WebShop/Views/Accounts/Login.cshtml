@@ -1,0 +1,170 @@
+﻿@model WebShop.ModelViews.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng Nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="vh-100">
+    <div class="container py-5 h-100">
+        <div class="row d-flex justify-content-center align-items-center h-100">
+            <div class="col col-xl-10">
+                <div class="card h-100" style="background: #A1B7C6; border: 2px solid #C8D9E6; border-radius: 0.5rem; box-shadow: 0 0 15px rgba(200, 217, 230, 0.5);">
+                    <div class="row g-0 h-100">
+                        <div class="col-md-6 col-lg-5 d-none d-md-block logo-column" style="display: flex; justify-content: center; align-items: center; min-height: 100%;">
+                            <div class="logo-container" style="padding: 1rem; display: flex; justify-content: center; align-items: center; flex: 1; height: 100%; width: 100%;">
+                                <img src="~/assets/images/logo/logoshop.png" alt="Sample image" class="img-fluid" style="border: none; max-height: 200px; width: auto;" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-7 d-flex align-items-center">
+                            <div class="card-body text-white" style="padding: 2rem;">
+                                <form id="loginForm" asp-action="Login" asp-controller="Accounts" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <div class="d-flex align-items-center mb-3 pb-1 justify-content-center">
+                                        <span class="h1 fw-bold mb-0" style="font-family: 'Montserrat', sans-serif; color: #FFFFFF; font-size: 3.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">ĐĂNG NHẬP</span>
+                                    </div>
+                                    <h5 class="fw-normal mb-3 pb-3 text-center" style="letter-spacing: 1px; color: #FFFFFF;">Đăng nhập vào tài khoản của bạn</h5>
+                                    @if (ViewBag.Error != null)
+                                    {
+                                        <div class="alert alert-danger" role="alert" style="color: #2F4156;">
+                                            @ViewBag.Error
+                                        </div>
+                                    }
+                                    @if (TempData["Error"] != null)
+                                    {
+                                        <div class="alert alert-danger" role="alert" style="color: #2F4156;">
+                                            @TempData["Error"]
+                                        </div>
+                                    }
+                                    <div id="errorMessage" class="error-message" style="color: #2F4156; font-size: 0.9rem; margin-top: 0.5rem; display: none;"></div>
+                                    <input type="hidden" asp-for="ReturnUrl" value="@ViewBag.ReturnUrl" />
+                                    <div class="form-outline mb-4">
+                                        <input type="email" id="userName" asp-for="UserName" class="form-control form-control-lg" placeholder="Email..." style="background: #FFFFFF; border: 2px solid #C8D9E6; color: #2F4156; border-radius: 0.5rem; transition: all 0.3s;" required />
+                                        <span asp-validation-for="UserName" class="text-danger" style="color: #2F4156 !important;"></span>
+                                    </div>
+                                    <div class="form-outline mb-4">
+                                        <input type="password" id="password" asp-for="Password" class="form-control form-control-lg" placeholder="Mật khẩu..." style="background: #FFFFFF; border: 2px solid #C8D9E6; color: #2F4156; border-radius: 0.5rem; transition: all 0.3s;" required />
+                                        <span asp-validation-for="Password" class="text-danger" style="color: #2F4156 !important;"></span>
+                                    </div>
+                                    <div class="text-center mb-4">
+                                        <p class="mb-2" style="color: #FFFFFF;">
+                                            Chưa có tài khoản? <a href="@Url.Action("DangKy", "Accounts")" style="color: #FFFFFF !important;">Đăng ký ngay</a>
+                                        </p>
+                                        <p class="mb-2" style="color: #FFFFFF;">
+                                            <a href="@Url.Action("ForgotPassword", "Accounts")" style="color: #FFFFFF !important;">Quên mật khẩu?</a>
+                                        </p>
+                                    </div>
+                                    <div class="pt-1 mb-4">
+                                        <button class="btn btn-dark btn-lg btn-block" type="submit" style="background: transparent; color: #FFFFFF; border: 2px solid #C8D9E6; font-weight: bold; border-radius: 0; transition: all 0.3s;">Đăng Nhập</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #F5EFEB;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-control:focus {
+            background: #FFFFFF;
+            border-color: #2F4156;
+            color: #2F4156;
+            box-shadow: none;
+        }
+
+        .btn-dark {
+            background: transparent;
+            color: #FFFFFF;
+            border: 2px solid #C8D9E6;
+            font-weight: bold;
+            border-radius: 0;
+            transition: all 0.3s;
+        }
+
+            .btn-dark:hover {
+                background: #2F4156;
+                color: #FFFFFF;
+                border-color: #2F4156;
+                transform: translateY(-2px);
+            }
+
+        a:hover {
+            color: #2F4156 !important;
+            text-decoration: none;
+        }
+
+        @@media (max-width: 768px) {
+            .img-fluid
+
+        {
+            border-radius: 0;
+        }
+
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#loginForm').on('submit', function (e) {
+                e.preventDefault();
+                var userName = $('#userName').val().trim();
+                var password = $('#password').val().trim();
+                $('#errorMessage').hide();
+
+                if (!userName || !password) {
+                    $('#errorMessage').text('Vui lòng nhập đầy đủ email và mật khẩu').show();
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("Login", "Accounts").Replace("'", "\\'")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            var returnUrl = $('input[name="ReturnUrl"]').val();
+                            if (returnUrl === '/checkout.html') {
+                                window.location.href = '/checkout.html';
+                            } else {
+                                window.location.href = '/tai-khoan-cua-toi.html';
+                            }
+                        } else {
+                            $('#errorMessage').text(response.message || 'Đăng nhập thất bại').show();
+                        }
+                    },
+                    error: function (xhr) {
+                        var errorMsg = xhr.responseJSON?.message || 'Đã xảy ra lỗi, vui lòng thử lại sau';
+                        if (errorMsg.includes("Invalid column name 'Active'")) {
+                            $('#errorMessage').text('Lỗi hệ thống: Cột Active không tồn tại trong database. Vui lòng liên hệ quản trị viên hoặc kiểm tra migration.').show();
+                        } else if (errorMsg.includes("Invalid column name 'Active'")) {
+                            errorMsg = 'Hệ thống hiện đang gặp sự cố. Vui lòng liên hệ quản trị viên hoặc thử lại sau.';
+                        }
+                        $('#errorMessage').text(errorMsg).show();
+                        console.error('Error:', xhr.responseJSON);
+                    }
+                });
+            });
+        });
+    </script>
+}

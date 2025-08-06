@@ -1,0 +1,295 @@
+﻿@using PagedList.Core.Mvc
+@model PagedList.Core.IPagedList<WebShop.Models.Page>
+@using System.IO
+
+@{
+    ViewData["Title"] = "EMASSON – Bật chất riêng, tạo phong cách";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Begin Main Content Area -->
+<main class="main-content font-montserrat text-black">
+    <!-- Single Block for All Sections -->
+    <div style="background-color: #F5EFEB;">
+        <div class="container mx-auto py-6">
+            <!-- Breadcrumb Section -->
+            <div class="mb-6">
+                <div class="relative z-10">
+                    <div class="text-left mb-6">
+                        <a class="inline-flex items-center text-lg transition-colors mb-2 text-black" href="/">
+                            <i class="fas fa-home mr-2 text-xl"></i> Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- EMASSON Article Section Begin -->
+            <section class="emasson-article spad">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="section-title text-center">
+                                <h2 style="font-size: 3rem;">EMASSON</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row items-center justify-center">
+                        <div class="col-lg-6 col-md-6 flex justify-center">
+                            <div class="emasson__article__pic mx-auto" style="max-width: 100%;">
+                                <img src="assets/img/emasson-story.png" alt="EMASSON Story" style="width:100%; height:auto;">
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6 flex justify-center">
+                            <div class="emasson__article__text mx-auto" style="max-width: 100%;">
+                                <h3 style="font-size: 2.5rem;">EMASSON - Thời trang cao cấp, bền vững</h3>
+                                <p style="font-size: 1.2rem; line-height: 1.8;">
+                                    EMASSON là thương hiệu thời trang tiên phong, mang đến những sản phẩm thiết yếu cao cấp được thiết kế tinh tế và sản xuất với cam kết về chất lượng vượt trội. Ra đời với sứ mệnh tôn vinh phong cách sống hiện đại, chúng tôi kết hợp nghệ thuật thiết kế với các giá trị bền vững, sử dụng vật liệu thân thiện với môi trường và quy trình sản xuất có đạo đức.
+                                </p>
+                                <p style="font-size: 1.2rem; line-height: 1.8;">
+                                    Bộ sưu tập của EMASSON bao gồm quần áo, giày dép và phụ kiện, được tạo ra để tôn lên cá tính và sự tự tin của bạn. Mỗi sản phẩm là sự kết tinh của sự sáng tạo, chất lượng thủ công và tầm nhìn về một tương lai thời trang bền vững hơn. Hãy cùng EMASSON khám phá phong cách độc đáo và ý nghĩa!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- EMASSON Article Section End -->
+            <!-- Featured Collections Showcase Section -->
+            <div class="py-10">
+                <h2 class="text-5xl font-extrabold text-center mb-6 tracking-tight uppercase text-black">Bộ sưu tập nổi bật</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Street Vibes Collection -->
+                    <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                        <div class="relative">
+                            <img src="@Url.Content("~/assets/images/megamenu/street-vibes.jpg")" alt="Street Vibes Collection" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Not+Found';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between h-[180px]">
+                            <div class="text-center">
+                                <h3 class="text-xl font-bold uppercase mb-2 text-black">Street Vibes</h3>
+                                <p class="text-sm mb-4 text-black">Năng động và cá tính, dành cho những tín đồ thời trang đường phố.</p>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <a href="/collections/street-vibes" class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm collection-button text-black" style="background: transparent; border: 2px solid #C8D9E6;">Xem ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Elegant Essentials Collection -->
+                    <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                        <div class="relative">
+                            <img src="@Url.Content("~/assets/images/megamenu/elegant-essentials.jpg")" alt="Elegant Essentials Collection" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Not+Found';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between h-[180px]">
+                            <div class="text-center">
+                                <h3 class="text-xl font-bold uppercase mb-2 text-black">Elegant Essentials</h3>
+                                <p class="text-sm mb-4 text-black">Tinh tế và sang trọng, phong cách dành cho những dịp đặc biệt.</p>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <a href="/collections/elegant-essentials" class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm collection-button text-black" style="background: transparent; border: 2px solid #C8D9E6;">Xem ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Minimalist Trends Collection -->
+                    <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                        <div class="relative">
+                            <img src="@Url.Content("~/assets/images/megamenu/minimalist-trends.jpg")" alt="Minimalist Trends Collection" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/400x300?text=Image+Not+Found';">
+                            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                        </div>
+                        <div class="p-4 flex flex-col justify-between h-[180px]">
+                            <div class="text-center">
+                                <h3 class="text-xl font-bold uppercase mb-2 text-black">Minimalist Trends</h3>
+                                <p class="text-sm mb-4 text-black">Đơn giản nhưng cuốn hút, xu hướng dành cho tín đồ tối giản.</p>
+                            </div>
+                            <div class="flex items-center justify-center">
+                                <a href="/collections/minimalist-trends" class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm collection-button text-black" style="background: transparent; border: 2px solid #C8D9E6;">Xem ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partners Section -->
+            <div class="py-10">
+                <h2 class="text-5xl font-extrabold text-center mb-6 tracking-tight uppercase text-black">Đối tác của EMASSON</h2>
+                <p class="text-base font-medium max-w-2xl mx-auto text-center mb-6 text-black">
+                    Khám phá thế giới thời trang tại EMASSON – đa phong cách từ năng động, cá tính đến tinh tế, hiện đại.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Partner 1 -->
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                            <div class="relative">
+                                <img src="~/assets/images/megamenu/3.png" alt="Diverse Shop" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/350x350?text=Image+Not+Found';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                            </div>
+                            <div class="p-4 flex flex-col justify-between h-[180px]">
+                                <div class="text-center">
+                                    <p class="text-sm mb-4 text-black">Khám phá phong cách độc đáo và sáng tạo.</p>
+                                </div>
+                                <div class="flex items-center justify-center">
+                                    <a class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm partner-button text-black" style="background: transparent; border: 2px solid #C8D9E6;" href="#">Khám phá ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Partner 2 -->
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                            <div class="relative">
+                                <img src="~/assets/images/megamenu/4.png" alt="Orion" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/350x350?text=Image+Not+Found';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                            </div>
+                            <div class="p-4 flex flex-col justify-between h-[180px]">
+                                <div class="text-center">
+                                    <p class="text-sm mb-4 text-black">Lên đồ chất, bung vibe ngầu!</p>
+                                </div>
+                                <div class="flex items-center justify-center">
+                                    <a class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm partner-button text-black" style="background: transparent; border: 2px solid #C8D9E6;" href="#">Khám phá ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Partner 3 -->
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                            <div class="relative">
+                                <img src="~/assets/images/megamenu/5.png" alt="Soul Interiors" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/350x350?text=Image+Not+Found';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                            </div>
+                            <div class="p-4 flex flex-col justify-between h-[180px]">
+                                <div class="text-center">
+                                    <p class="text-sm mb-4 text-black">Outfit lên tay, thần thái lên level.</p>
+                                </div>
+                                <div class="flex items-center justify-center">
+                                    <a class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm partner-button text-black" style="background: transparent; border: 2px solid #C8D9E6;" href="#">Khám phá ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Partner 4 -->
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                            <div class="relative">
+                                <img src="~/assets/images/megamenu/7.1.jpg" alt="Levitate" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/350x350?text=Image+Not+Found';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                            </div>
+                            <div class="p-4 flex flex-col justify-between h-[180px]">
+                                <div class="text-center">
+                                    <p class="text-sm mb-4 text-black">Đậm chất riêng, không pha lẫn.</p>
+                                </div>
+                                <div class="flex items-center justify-center">
+                                    <a class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm partner-button text-black" style="background: transparent; border: 2px solid #C8D9E6;" href="#">Khám phá ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Partner 5 -->
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                            <div class="relative">
+                                <img src="~/assets/images/megamenu/8.jpg" alt="Rivera" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/350x350?text=Image+Not+Found';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                            </div>
+                            <div class="p-4 flex flex-col justify-between h-[180px]">
+                                <div class="text-center">
+                                    <p class="text-sm mb-4 text-black">Bật style, chất không cần chỉnh.</p>
+                                </div>
+                                <div class="flex items-center justify-center">
+                                    <a class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm partner-button text-black" style="background: transparent; border: 2px solid #C8D9E6;" href="#">Khám phá ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Partner 6 -->
+                    <div>
+                        <div class="relative rounded-xl overflow-hidden transform hover:scale-105 transition-transform duration-300 border-2 border-sky-blue shadow-sky-blue hover-shadow-sky-blue h-full" style="background-color: #FFFFFF;">
+                            <div class="relative">
+                                <img src="~/assets/images/megamenu/10.png" alt="Eclipse" class="w-full h-48 object-cover rounded-t-xl" onerror="this.src='https://via.placeholder.com/350x350?text=Image+Not+Found';">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent opacity-30"></div>
+                            </div>
+                            <div class="p-4 flex flex-col justify-between h-[180px]">
+                                <div class="text-center">
+                                    <p class="text-sm mb-4 text-black">Mặc vào là auto cuốn, khỏi bàn!</p>
+                                </div>
+                                <div class="flex items-center justify-center">
+                                    <a class="inline-block px-4 py-2 rounded-full hover:bg-navy-blue hover:text-black hover:shadow-sky-blue transition-all duration-300 font-semibold uppercase text-sm partner-button text-black" style="background: transparent; border: 2px solid #C8D9E6;" href="#">Khám phá ngay</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- Main Content Area End Here -->
+<!-- Include Tailwind CSS, Font Awesome, Bootstrap JS, and Custom CSS -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@@popperjs/core@2.11.6/dist/umd/popper.min.js" integrity="sha384-oBqDVmMz9ATKxIep9tiCxS/Z9fNfEXiDAYTujMAeBAsjFuCZSmKbSSUnQlmh/jp3" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+    // Ensure no unclosed blocks by wrapping in a self-executing function
+    (function() {
+        // Page-specific JavaScript can go here if needed
+        console.log('Scripts loaded successfully');
+    })();
+</script>
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap');
+
+    .font-montserrat {
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .text-black {
+        color: #000000 !important;
+    }
+
+    .border-sky-blue {
+        border-color: #C8D9E6;
+    }
+
+    .shadow-sky-blue {
+        box-shadow: 0 0 10px rgba(200, 217, 230, 0.5), 0 0 20px rgba(200, 217, 230, 0.2);
+    }
+
+    .hover-shadow-sky-blue:hover {
+        box-shadow: 0 0 15px rgba(200, 217, 230, 0.7), 0 0 30px rgba(200, 217, 230, 0.4);
+    }
+
+    .hover\:bg-navy-blue:hover {
+        background-color: #1A2B5F !important;
+    }
+
+    /* Tùy chỉnh kích thước chữ và padding cho mô tả và nút */
+    .partner-description {
+        font-size: 1.125rem;
+        line-height: 1.5;
+    }
+
+    .partner-button, .collection-button {
+        font-size: 1.125rem;
+        padding: 0.75rem 1.25rem;
+    }
+
+        /* Hiệu ứng khi click chuột - Sang trọng và tinh tế */
+        .partner-button:active, .collection-button:active {
+            transform: scale(0.95);
+            background: linear-gradient(135deg, #C8D9E6, #A1B7C6); /* Gradient từ Sky Blue sang Teal nhạt */
+            color: #000000 !important; /* Chữ đen khi click */
+            box-shadow: 0 4px 15px rgba(200, 217, 230, 0.6); /* Bóng nhẹ sang trọng */
+            transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+    /* Reset khi thả chuột */
+    .partner-button, .collection-button {
+        transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Reduce top padding for spad class */
+    .spad {
+        padding-top: 1.5rem !important;
+    }
+</style>
